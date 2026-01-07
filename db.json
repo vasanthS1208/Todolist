@@ -1,0 +1,26 @@
+{
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Welcome to Elite Todo",
+      "notes": "This is a sample task. Edit or delete me.",
+      "completed": false,
+      "priority": "high",
+      "tags": ["welcome","demo"],
+      "due": null,
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "updatedAt": "2026-01-01T12:00:00.000Z"
+    },
+    {
+      "id": "t2",
+      "title": "Explore keyboard shortcuts",
+      "notes": "Press N to create a new task. Use / to focus search.",
+      "completed": false,
+      "priority": "normal",
+      "tags": ["tips"],
+      "due": null,
+      "createdAt": "2026-01-02T12:00:00.000Z",
+      "updatedAt": "2026-01-02T12:00:00.000Z"
+    }
+  ]
+}

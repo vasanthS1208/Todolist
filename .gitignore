@@ -1,0 +1,12 @@
+node_modules/
+.env
+.DS_Store
+npm-debug.log
+
+# Ignore PDF extractor folder (user requested)
+/pdf-extractor/
+
+# Editor and OS files
+.vscode/
+Thumbs.db
+

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Elite Todo • Dark Theme</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="app-header">
+      <div class="brand">
+        <h1>Elite Todo</h1>
+        <p class="subtitle">Fast · Focused · Dark-mode</p>
+      </div>
+      <div class="controls">
+        <input aria-label="Search tasks" id="search" class="search" placeholder="Search ( / )" />
+        <button id="newTaskBtn" class="btn primary">New (N)</button>
+        <button id="resetBtn" class="btn" title="Reset all tasks">Reset</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <aside class="sidebar">
+        <div class="panel">
+          <h3>Filters</h3>
+          <div class="filters">
+            <label><input type="checkbox" id="filterIncomplete" checked /> Incomplete</label>
+            <label><input type="checkbox" id="filterComplete" /> Completed</label>
+            <label>Priority
+              <select id="filterPriority">
+                <option value="any">Any</option>
+                <option value="high">High</option>
+                <option value="normal">Normal</option>
+                <option value="low">Low</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Tags</h3>
+          <div id="tags" class="tags"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Sort</h3>
+          <select id="sortBy">
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+            <option value="priority">Priority</option>
+            <option value="due">Due date</option>
+          </select>
+        </div>
+      </aside>
+
+      <section class="content">
+        <form id="addForm" class="add-area">
+          <input id="taskTitle" name="title" aria-label="New task title" placeholder="What needs doing? (press Enter to add)" />
+          <input id="taskDue" name="due" aria-label="Due date" type="date" />
+          <select id="taskPriority" name="priority" aria-label="Priority">
+            <option value="normal">Normal</option>
+            <option value="low">Low</option>
+            <option value="high">High</option>
+          </select>
+          <button id="addBtn" class="btn" aria-label="Add task" type="submit">Add</button>
+        </form>
+
+        <ul id="tasks" class="tasks" role="list" aria-live="polite"></ul>
+
+        <div id="emptyState" class="empty">No tasks yet — add one to get started.</div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="assertive" hidden></div>
+
+    <!-- Templates -->
+    <template id="taskTpl">
+      <li draggable="true" class="task" role="listitem" data-id="">
+        <div class="task-left">
+          <input class="toggle" type="checkbox" aria-label="Mark complete" />
+        </div>
+        <div class="task-body">
+          <div class="title" contenteditable="false" tabindex="0"></div>
+          <div class="meta">
+            <span class="taglist"></span>
+            <span class="due"></span>
+          </div>
+        </div>
+        <div class="task-right">
+          <button class="edit" aria-label="Edit">✎</button>
+          <button class="delete" aria-label="Delete">🗑</button>
+        </div>
+      </li>
+    </template>
+
+  </div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
